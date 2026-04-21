@@ -1,0 +1,11 @@
+{
+  "name": "neon-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env --experimental-strip-types connect.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.797.0"
+  }
+}
