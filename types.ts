@@ -1,6 +1,6 @@
 // us => NEON
 
-export interfaceMessageOutgoing {
+export interface MessageOutgoing {
   type: "enter_digits" | "speak_text";
   digits?: string;
   text?: string;
@@ -12,20 +12,20 @@ export interfaceMessageOutgoing {
 
 export type MessageIncoming = ChallengeMsg | SuccessMsg | FailureMsg;
 
-export interfaceChallengeMsg {
+export interface ChallengeMsg {
   type: "challenge";
   message: Fragment[];
 }
-export interfaceSuccessMsg {
+export interface SuccessMsg {
   type: "success";
 }
 
-export interfaceFailureMsg {
+export interface FailureMsg {
   type: "error";
   message: "string";
 }
 
-export interfaceFragment {
+export interface Fragment {
   word: string;
   timestamp: number;
 }
