@@ -1,5 +1,3 @@
-// us => NEON
-
 export interface MessageOutgoing {
   type: "enter_digits" | "speak_text";
   digits?: string;

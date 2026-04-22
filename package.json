@@ -1,5 +1,5 @@
 {
-  "name": "neon-agent",
+  "name": "challenge-agent",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,5 +7,8 @@
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.797.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0"
   }
 }

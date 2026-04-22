@@ -5,13 +5,13 @@ import {
 import type { MessageIncoming, MessageOutgoing, Fragment } from "./types.ts";
 
 const WS_URL = process.env.WS_URL;
-const NEON_CODE = process.env.NEON_CODE;
+const AUTH_CODE = process.env.AUTH_CODE;
 const RESUME_URL = process.env.RESUME_URL;
 const AWS_REGION = process.env.AWS_REGION || "us-west-2";
 const HAIKU_MODEL = "us.anthropic.claude-haiku-4-5-20251001-v1:0";
 
-if (!WS_URL || !NEON_CODE || !RESUME_URL) {
-  console.error("Missing WS_URL / NEON_CODE / RESUME_URL in env");
+if (!WS_URL || !AUTH_CODE || !RESUME_URL) {
+  console.error("Missing WS_URL / AUTH_CODE / RESUME_URL in env");
   process.exit(1);
 }
 
@@ -447,7 +447,7 @@ async function respond(challengeText: string): Promise<MessageOutgoing | null> {
   const pound = /pound key/i.test(challengeText) ? "#" : "";
 
   if (/authorization code/i.test(challengeText)) {
-    return { type: "enter_digits", digits: NEON_CODE + pound };
+    return { type: "enter_digits", digits: AUTH_CODE + pound };
   }
 
   // Recall a previous transmission.
